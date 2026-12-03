@@ -19,6 +19,7 @@ A Jellyfin media library refresher that watches for filesystem changes and trigg
 - Dockerized for easy deployment.
 - Support for docker secrets for sensitive data.
 - Uses polling observer for better compatibility with network filesystems.
+- Option to send individual library refresh commands, instead of scanning all libraries
 
 
 ## Usage
@@ -38,7 +39,8 @@ Configure your settings via a `.env` file or environment variables:
 | JELLYFIN_URL        | Jellyfin server URL                                                     | `http://127.0.0.1:8096`           |
 | JELLYFIN_API_KEY    | Jellyfin API token                                                      | `""`                              |
 | JELLYIN_API_KEY_FILE| Path to the file containing Jellyfin API token (docker secrets)         | `/run/secrets/jellyfin_api_key`   |
-| MEDIA_FOLDER        | Absolute path to your media library                                     | `/data`                           |
+| MEDIA_FOLDERS       | Absolute path(s) to your media library, colon-separated                 | `/data`                           |
+| WHOLE_LIBRARY_ONLY  | Send whole refresh command rather than per-library (`true` or `false`)  | `false`                           |
 | LOG_TO_FILE         | Enable logging to file (`true` or `false`)                              | `false`                           |
 | LOG_TO_STDOUT       | Enable logging to stdout (`true` or `false`)                            | `true`                            |
 | LOGFILE             | Path to the log file (for `LOG_TO_FILE=true`)                           | `/var/log/tidewatcher.log`        |
